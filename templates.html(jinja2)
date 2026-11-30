@@ -1,0 +1,47 @@
+<!-- templates/dashboard.html — Jinja2 Snippet for Main Notices, Fee Window & Issues -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CampusGrid ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 p-6">
+  <div class="max-w-6xl mx-auto space-y-6">
+    <!-- Main College Announcement Banner -->
+    {% for n in notices if n.branch == 'College Main' %}
+      {% if loop.first %}
+      <div class="p-5 rounded-2xl bg-slate-900 text-white">
+        <span class="text-xs font-bold uppercase text-rose-300">Main College Announcement</span>
+        <h2 class="text-lg font-bold mt-1">{{ n.title }}</h2>
+        <p class="text-sm text-slate-300">{{ n.body }}</p>
+      </div>
+      {% endif %}
+    {% endfor %}
+
+    <!-- Fee Duration & Student Directory -->
+    <div class="bg-white rounded-2xl border overflow-hidden">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 border-b">
+          <tr>
+            <th class="p-3">Student</th>
+            <th class="p-3">Branch</th>
+            <th class="p-3">Fee Window</th>
+            <th class="p-3">Pending Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          <tr class="border-b">
+            <td class="p-3 font-semibold">{{ s.name }}</td>
+            <td class="p-3">{{ s.course }}</td>
+            <td class="p-3 font-mono text-xs">{{ s.fee_start_date }} to {{ s.fee_due_date }}</td>
+            <td class="p-3 font-bold">₹{{ s.total_fee - s.paid_fee }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
